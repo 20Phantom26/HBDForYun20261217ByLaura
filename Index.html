@@ -23,7 +23,6 @@
       position: relative;
     }
 
-    /* 背景 Canvas */
     #stars-canvas {
       position: fixed;
       top: 0;
@@ -96,17 +95,6 @@
       letter-spacing: 1px;
     }
 
-    input[type="text"] {
-      padding: 10px 15px;
-      border-radius: 8px;
-      border: 1px solid #7b2cbf;
-      outline: none;
-      font-size: 1rem;
-      margin-right: 10px;
-      text-align: center;
-    }
-
-    /* 蛋糕堆疊容器 */
     .cake-container {
       height: 220px;
       display: flex;
@@ -156,7 +144,6 @@
       to { transform: scale(1.1); }
     }
 
-    /* 藏頭詩動態特效 */
     .poem-line {
       font-size: 1.3rem;
       margin: 14px 0;
@@ -165,7 +152,7 @@
       transition: all 0.8s ease;
       letter-spacing: 2px;
       text-align: center;
-      padding-left: 2px; /* 修正字距造成的視覺微偏，完美置中 */
+      padding-left: 2px;
     }
 
     .poem-line.show {
@@ -190,16 +177,14 @@
 </head>
 <body>
 
-  <!-- 音樂標籤 (已修改檔名為 Pink.mp3) -->
   <audio id="audioPanther" src="Pink.mp3" loop></audio>
   <audio id="audioHaidilao" src="海底撈生日快樂歌.mp3" loop></audio>
 
-  <!-- 星空與流星雨背景 -->
   <canvas id="stars-canvas"></canvas>
 
   <div class="container">
-    
-    <!-- 0. 啟動頁面 (解決瀏覽器自動播放限制) -->
+
+    <!-- 0. 啟動頁面 -->
     <div id="step-start" class="section active">
       <h2>🎉 楊允 專屬生日驚喜 🎉</h2>
       <p style="color: #b8c0ff; margin: 20px 0; font-size: 1.1rem; line-height: 1.6;">
@@ -212,7 +197,7 @@
     <div id="step1" class="section">
       <h2>🎁 神秘生日祝福準備中</h2>
       <p style="color: #b8c0ff;">等待楊允的生日驚喜⌛️</p>
-      
+
       <div class="timer-box">
         距離 2026/12/17 00:00 還有：<br>
         <span id="countdown" style="font-size: 1.5rem; font-weight: bold; color: #fff;">計算中...</span>
@@ -227,15 +212,14 @@
       <p style="font-size: 2rem; margin: 30px 0; color: #ffd700;" id="unlock-timer">倒計時 3 秒</p>
     </div>
 
-    <!-- 4. 海底撈音樂與輸入驗證 -->
+    <!-- 4. 海底撈音樂與按鈕確認 -->
     <div id="step2" class="section">
       <h2 class="color-purple">🎂 祝壽星生日快肉！🎊</h2>
       <p style="margin-bottom: 20px; font-size: 1rem; color: #a2d2ff;">🎵 音樂播放中...</p>
 
       <div style="margin: 25px 0;">
-        <p style="margin-bottom: 12px;">請輸入「好的」並點選確認提交：</p>
-        <input type="text" id="userInput" placeholder="請輸入：好的">
-        <button class="btn" style="padding: 9px 20px; margin-top:0;" onclick="submitConfirm()">確認提交</button>
+        <p style="margin-bottom: 12px;">準備好迎接生日驚喜了嗎？</p>
+        <button class="btn" style="padding: 9px 28px; margin-top:0;" onclick="submitConfirm()">好的！✨</button>
       </div>
     </div>
 
@@ -247,7 +231,6 @@
         <button class="btn" style="background: #7209b7;" onclick="handleMood('sad')">不開心 🥺</button>
       </div>
 
-      <!-- 蛋糕區域 -->
       <div id="cake-area" class="cake-container" style="display: none;">
         <div id="candle" class="candle"><div class="flame"></div></div>
         <div id="cake3" class="cake-layer cake-top"></div>
@@ -255,7 +238,6 @@
         <div id="cake1" class="cake-layer cake-bottom"></div>
       </div>
 
-      <!-- 不開心：祝福語 -->
       <div id="sad-message" style="display: none; margin-top: 25px;">
         <p class="color-blue" style="font-size: 1.3rem; margin-bottom: 12px;">壽星笑開懷好運天天來</p>
         <p class="color-gold" style="font-size: 1.1rem; line-height: 1.8;">
@@ -268,7 +250,7 @@
     <!-- 6. 第一首藏頭詩 -->
     <div id="step-poem1" class="section">
       <h2>㊗️ <span class="color-gold">楊允</span> 生日快肉！</h2>
-      
+
       <div id="poem1-box" style="margin: 30px 0;">
         <div class="poem-line" id="p1-1"><span class="char1">生</span>性高雅顯風範，</div>
         <div class="poem-line" id="p1-2"><span class="char2">日</span>子愜意體康健。</div>
@@ -282,7 +264,7 @@
     <!-- 6. 第二首藏頭藏尾詩 -->
     <div id="step-poem2" class="section">
       <h2>💫 完美的祝福 💫</h2>
-      
+
       <div id="poem2-box" style="margin: 30px 0;">
         <div class="poem-line" id="p2-1"><span class="head-char">生</span>日快樂<span class="tail-char">生</span></div>
         <div class="poem-line" id="p2-2"><span class="head-char">日</span>快樂生<span class="tail-char">日</span></div>
@@ -291,7 +273,7 @@
       </div>
 
       <p style="margin-top: 15px; color: #a2d2ff; font-size: 1rem;">藏頭又藏尾，完美✨</p>
-      
+
       <p style="margin-top: 30px; color: #ffd700; font-weight: bold; font-size: 1.1rem;">
         20261217 By Laura | 蘿拉
       </p>
@@ -309,6 +291,7 @@
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     }
+
     window.addEventListener('resize', resize);
     resize();
 
@@ -335,6 +318,7 @@
 
     function animateCanvas() {
       ctx.clearRect(0, 0, width, height);
+
       stars.forEach(star => {
         star.alpha += star.speed;
         if (star.alpha > 1 || star.alpha < 0) star.speed = -star.speed;
@@ -366,13 +350,13 @@
 
       requestAnimationFrame(animateCanvas);
     }
+
     animateCanvas();
 
     /* 2. 音響控制邏輯 */
     const audioPanther = document.getElementById('audioPanther');
     const audioHaidilao = document.getElementById('audioHaidilao');
 
-    // 點擊「開啟馨瑜的生日禮物」啟動體驗與播放頑皮豹音樂
     function startExperience() {
       playPanther();
       showSection('step1');
@@ -405,9 +389,10 @@
       const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-      document.getElementById("countdown").innerHTML = 
+      document.getElementById("countdown").innerHTML =
         `${days}天 ${hours}小時 ${minutes}分 ${seconds}秒`;
     }
+
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
@@ -421,7 +406,7 @@
       showSection('step-unlock');
       let count = 3;
       const timerElem = document.getElementById('unlock-timer');
-      
+
       const interval = setInterval(() => {
         count--;
         if (count > 0) {
@@ -434,13 +419,9 @@
       }, 1000);
     }
 
+    // 點擊「好的」按鈕即可進入下一個心情選擇畫面
     function submitConfirm() {
-      const input = document.getElementById('userInput').value.trim();
-      if (input === '好的') {
-        showSection('step3');
-      } else {
-        alert("請輸入「好的」並點擊確認提交喔！");
-      }
+      showSection('step3');
     }
 
     function handleMood(type) {
@@ -448,7 +429,7 @@
         document.getElementById('sad-message').style.display = 'none';
         const cakeArea = document.getElementById('cake-area');
         cakeArea.style.display = 'flex';
-        
+
         setTimeout(() => {
           const c1 = document.getElementById('cake1');
           c1.style.width = '180px'; c1.style.height = '45px'; c1.style.opacity = '1';
@@ -485,6 +466,7 @@
 
     function startPoem1Animation() {
       const lines = ['p1-1', 'p1-2', 'p1-3', 'p1-4'];
+
       lines.forEach((id, index) => {
         setTimeout(() => {
           document.getElementById(id).classList.add('show');
@@ -494,8 +476,9 @@
       setTimeout(() => {
         ['char1', 'char2', 'char3', 'char4'].forEach(cls => {
           const elem = document.querySelector('.' + cls);
-          if(elem) elem.classList.add('highlight-acrostic');
+          if (elem) elem.classList.add('highlight-acrostic');
         });
+
         document.getElementById('p1-next-btn').style.display = 'inline-block';
       }, lines.length * 900 + 400);
     }
@@ -507,6 +490,7 @@
 
     function startPoem2Animation() {
       const lines = ['p2-1', 'p2-2', 'p2-3', 'p2-4'];
+
       lines.forEach((id, index) => {
         setTimeout(() => {
           document.getElementById(id).classList.add('show');
